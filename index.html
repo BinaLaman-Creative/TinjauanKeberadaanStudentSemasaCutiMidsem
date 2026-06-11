@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinjauan keberadaan student UPSI sepanjang minggu ulang kaji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+           :root {
+            --bg-gradient: linear-gradient(135deg, #ebf5ee 0%, #f4f9f6 50%, #e1ebd5 100%);
+            --primary-pink: #8cb89f; /* Hijau pastel lembut */
+            --dark-pink: #557a65;    /* Hijau sage gelap untuk tulisan & butang */
+            --soft-white: rgba(255, 255, 255, 0.5);
+            --text-dark: #3b4740;
+            --text-light: #59665e;
+        }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Ambient Floating Hearts Background Canvas */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card Style Utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(230, 115, 135, 0.08);
+            padding: 3rem 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(230, 115, 135, 0.15);
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Typography Styles */
+        h1, h2, .cursive-text {
+            font-family: 'Alex Brush', cursive;
+            color: var(--dark-pink);
+            font-weight: 400;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.02);
+        }
+
+        p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Audio Player Bar */
+        .audio-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .audio-container i {
+            color: var(--dark-pink);
+            font-size: 1.2rem;
+        }
+        .audio-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero-content p {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            animation: fadeInUp 1.8s ease;
+        }
+
+        .scroll-down {
+            margin-top: 3rem;
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            animation: bounce 2s infinite;
+        }
+
+        /* Section 1: My Apology */
+        #apology .apology-text {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+        }
+        #apology i.fa-heart-broken {
+            display: block;
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Section 2: Things I Love About You */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .love-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .love-card i {
+            font-size: 2rem;
+            color: var(--primary-pink);
+            margin-bottom: 1.2rem;
+        }
+
+        /* Section 3: Our Memories Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--primary-pink);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            opacity: 0.4;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: transparent;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '♥';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            color: var(--dark-pink);
+            background: #fff5f5;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 20px;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -10px; }
+
+        .timeline-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: rgba(255,255,255,0.4);
+            border: 2px dashed var(--primary-pink);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Section 4: What I Promise */
+        .promises-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 1.5rem 2rem;
+        }
+
+        .promise-item i {
+            font-size: 1.5rem;
+            color: #ffb3c1;
+        }
+
+        /* Section 5: A Letter From My Heart */
+        .letter-box {
+            padding: 4rem 3rem;
+            white-space: pre-line;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* Final Section */
+        #final {
+            text-align: center;
+            padding-bottom: 10rem;
+        }
+
+        .final-message {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.2rem;
+            color: var(--dark-pink);
+            line-height: 1.3;
+            margin-bottom: 3rem;
+        }
+
+        .btn-interact {
+            font-family: 'Montserrat', sans-serif;
+            background: white;
+            color: var(--dark-pink);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 400;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(230, 115, 135, 0.2);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-interact:hover {
+            transform: scale(1.05);
+            background: var(--dark-pink);
+            color: white;
+            box-shadow: 0 15px 30px rgba(230, 115, 135, 0.4);
+        }
+
+        /* Modal / Pop-up Window */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 77, 81, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            padding: 3rem;
+            transform: scale(0.8);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-box h3 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Responsive Settings */
+        @media (max-width: 768px) {
+            h2 { font-size: 2.8rem; }
+            .hero-content h1 { font-size: 3rem; }
+            .final-message { font-size: 2.3rem; }
+            .timeline::after { left: 40px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after { left: 30px; right: auto; }
+            .letter-box { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="ambient-canvas"></canvas>
+
+    <div class="audio-container" id="audioControl">
+        <i class="fa-solid fa-music" id="musicIcon"></i>
+        <span class="audio-text" id="musicStatus">special for you</span>
+    </div>
+    <audio id="romanticTrack" loop>
+        <source src="her.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="hero">
+        <div class="hero-content container">
+            <h1>To The Person I Never Stopped Loving Quietly</h1>
+            <p>Sayang, I know I've hurt you, and no words can fully express how sorry I am. But I hope this little website can show you how afraid I am of losing you, how much you mean to me and how much I regret my mistakes.</p>
+            <div class="scroll-down">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+
+    <section id="apology" class="container">
+        <div class="glass-panel">
+            <i class="fa-solid fa-heart-broken"></i>
+            <h2>My Apology</h2>
+            <div class="apology-text">
+                <p>I want to start by saying that I never, ever intended to cause you pain. Seeing you hurt damages my own soul, but I recognize that my actions led us here. I fully understand the gravity of my mistakes and I take absolute, complete responsibility for them.</p>
+                <br>
+                <p>I am not standing here asking for your forgiveness because I think I instantly deserve it. Trust is built, not given away. Instead, I am making a humble choice to completely grow, transform, and genuinely work to become the better partner that you always deserved to have by your side.</p>
+            </div>
+        </div>
+    </section>
+
+   
+      
+
+    <section id="memories" class="container">
+        <h2>The happiness I'll always choose again and again</h2>
+         <div class="timeline">
+    <div class="timeline-item left">
+        <div class="glass-panel">
+            <video width="100%" height="auto" controls style="border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <source src="first (1).mp4" type="video/mp4">
+                Browser anda tidak menyokong paparan video.
+            </video>
+            <p><strong>I can survive many things, but I don't know if I could survive becoming a stranger to the girl who means everything to me</strong></p>
+        </div>
+    </div>
+    
+    <div class="timeline-item right">
+        <div class="glass-panel">
+            <img src="her.jpeg" alt="Kenangan Manis" style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            
+            <p><strong>If I ever lost you, I'd lose a piece of myself that I could never get back:</strong></p>
+        </div>
+    </div>
+
+    <div class="timeline-item left">
+        <div class="glass-panel">
+            <video width="100%" height="auto" controls style="border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <source src="third.MOV" type="video/mp4">
+                Browser anda tidak menyokong paparan video.
+            </video>
+            <p><strong>Some people leave footprints in your life. You became the ground I stand on. I can't imagine what would be left of me if I lost you</strong></p>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <section id="promises" class="container">
+        <h2>What I Promise</h2>
+        <div class="promises-list">
+            <div class="glass-panel promise-item">
+                <i class="fa-solid fa-ear-listen"></i>
+                <p>I promise to listen better.</p>
+            </div>
+            <div class="glass-panel promise-item">
+                <i class="fa-solid fa-heart-circle-check"></i>
+                <p>I promise to understand your feelings.</p>
+            </div>
+            <div class="glass-panel promise-item">
+                <i class="fa-solid fa-comments"></i>
+                <p>I promise to communicate honestly.</p>
+            </div>
+            <div class="glass-panel promise-item">
+                <i class="fa-solid fa-gift"></i>
+                <p>I promise to appreciate you more every day.</p>
+            </div>
+            <div class="glass-panel promise-item">
+                <i class="fa-solid fa-infinity"></i>
+                <p>I promise to never stop choosing you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="letter" class="container">
+        <h2>A Letter From My Heart</h2>
+        <div class="glass-panel letter-box">
+            To My Dearest Nur Ain Musfirah,
+
+            Sitting down to write this, my chest feels heavy with the realization of how deeply my thoughtlessness has affected you. I see the distance that pain creates, and it breaks my heart to know I built it. 
+
+            Thank you for your immense patience, for loving me through my flaws, and for holding up a mirror that forces me to realize the space I need to grow. Life without your warmth is completely empty, and no distraction can fill the void of your presence.
+
+            I don't expect a sudden wave to wipe away your memories of being hurt, but I am asking for the opportunity to prove myself through daily efforts, quiet changes, and unwavering dedication. You are my absolute anchor, and I am entirely ready to do whatever it takes to heal us.
+
+            I’m sorry for overthinking. The truth is, I’ve been hurt before, and some wounds don’t heal as easily as people think, so ever since then I’ve been carrying this fear of going through the same pain again. It’s not that I don’t trust you, sometimes I’m just fighting battles that started long before you came into my life. All I really need is a little reassurance from you, because when fear gets louder than my thoughts, your words are the only thing that can calm me down. I’m sorry if my fears have made things difficult, I never wanted to burden you with the scars left by someone else, I just don’t want to lose someone as precious as you.
+
+            But for now, just take your time and have your space if that's what you need right now. Even though it hurts me and I'm going to miss you so much, I'll still respect it because I care about youy deeply, please dont worry about me finding someone else, because I don't want anybody else but you, I'm not going anywhere and I'll never give up on you no matter what, I'll still be here, patiently waiting and caring for you the same way I always do, so just take your time that you need sayang, I'll still be here when you're ready
+           
+            With all the love left inside me,
+            Hanif Hisyam
+        </div>
+    </section>
+
+    <section id="final" class="container">
+        <div class="final-message">
+            "I don’t need much… just don’t let me lose you in my thoughts before I lose you in real life."
+        </div>
+        <button class="btn-interact" id="ctaBtn">Sayang, tekan sini</button>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="glass-panel modal-box">
+            <h3>If you’ve read this far, thank you, it means I still matter enough for you to listen</h3>
+            <p style="font-size: 1.15rem; margin-top: 10px;">Sayang lets fix and fight for this relay, I love you more than you can imagine</p>
+        </div>
+    </div>
+
+    <script>
+        /* --- Background Scroll Animations --- */
+        const sections = document.querySelectorAll('section');
+        const observerOptions = { threshold: 0.12 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+
+        /* --- Custom Audio Streaming Controls --- */
+        const audio = document.getElementById('romanticTrack');
+        const audioControl = document.getElementById('audioControl');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        audio.volume = 0.25; // Keep background track intimately soft
+
+        audioControl.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio play blocked by browser policies. Needs click interaction first."));
+                musicIcon.classList.remove('fa-music');
+                musicIcon.classList.add('fa-pause');
+                musicStatus.innerText = "Playing Track";
+            } else {
+                audio.pause();
+                musicIcon.classList.remove('fa-pause');
+                musicIcon.classList.add('fa-music');
+                musicStatus.innerText = "Track Paused";
+            }
+        });
+
+
+        /* --- Interactive Dynamic Canvas Particles --- */
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let heartArray = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class FloatingHeart {
+            constructor(x, y, size, speedX, speedY, opacity, scaleSpeed = 0) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.speedX = speedX;
+                this.speedY = speedY;
+                this.opacity = opacity;
+                this.scaleSpeed = scaleSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#a3c9b4'; // Tukar di sini supaya partikel hati bertukar jadi hijau lembut
+                ctx.beginPath();
+                // Mathematical Bezier drawing vector for soft hearts
+                ctx.moveTo(this.x, this.y + this.size / 4);
+                ctx.quadraticCurveTo(this.x, this.y, this.x + this.size / 2, this.y);
+                ctx.quadraticCurveTo(this.x + this.size, this.y, this.x + this.size, this.y + this.size / 3);
+                ctx.quadraticCurveTo(this.x + this.size, this.y + (this.size * 2) / 3, this.x + this.size / 2, this.y + this.size);
+                ctx.quadraticCurveTo(this.x, this.y + (this.size * 2) / 3, this.x, this.y + this.size / 3);
+                ctx.quadraticCurveTo(this.x, this.y, this.x, this.y + this.size / 4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.size += this.scaleSpeed;
+                
+                // Slow ambient fade configurations
+                if(this.scaleSpeed > 0) {
+                    this.opacity -= 0.008; 
+                }
+            }
+        }
+
+        // Continual Generation loops for soft ambient hearts background
+        function initAmbientHearts() {
+            if (heartArray.length < 40) {
+                let size = Math.random() * 15 + 8;
+                let x = Math.random() * canvas.width;
+                let y = canvas.height + 20;
+                let speedX = (Math.random() * 0.6) - 0.3;
+                let speedY = -(Math.random() * 0.8 + 0.4);
+                let opacity = Math.random() * 0.4 + 0.2;
+                heartArray.push(new FloatingHeart(x, y, size, speedX, speedY, opacity));
+            }
+        }
+
+        // Trigger burst algorithm when she clicks the final forgiveness button
+        function createExplosionBurst() {
+            for (let i = 0; i < 75; i++) {
+                let size = Math.random() * 20 + 10;
+                let x = canvas.width / 2;
+                let y = canvas.height / 2 + window.scrollY; // adjust position based on current viewport view
+                let speedX = (Math.random() * 12) - 6;
+                let speedY = (Math.random() * 12) - 6;
+                let opacity = 1;
+                let scaleSpeed = Math.random() * 0.2 + 0.05;
+                heartArray.push(new FloatingHeart(x, y, size, speedX, speedY, opacity, scaleSpeed));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            initAmbientHearts();
+
+            for (let i = 0; i < heartArray.length; i++) {
+                heartArray[i].update();
+                heartArray[i].draw();
+
+                // Clean arrays once items float off screen or fade fully
+                if (heartArray[i].y < -30 || heartArray[i].opacity <= 0) {
+                    heartArray.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+
+        /* --- Call To Action Interaction Click Event handling --- */
+        const ctaBtn = document.getElementById('ctaBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        ctaBtn.addEventListener('click', () => {
+            createExplosionBurst();
+            modalOverlay.classList.add('active');
+        });
+
+        // Close display overlay when tapping outside the glass alert popup box
+        modalOverlay.addEventListener('click', (e) => {
+            if(e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
